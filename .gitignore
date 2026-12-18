@@ -1,0 +1,10 @@
+*.env
+*.csv
+*.xlsx
+*.txt
+*.sql
+.idea/
+test.py
+db/__pycache__/
+models/__pycache__/
+ui/__pycache__/
