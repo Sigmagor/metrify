@@ -20,7 +20,7 @@ class ChartsTab(QWidget):
             "Распределение по платформам",
             "Причины завершения трека",
         ])
-        self.combo.currentIndexChanged.connect(self.redraw)
+        self.combo.currentIndexChanged.connect(self.draw)
         top.addWidget(self.combo)
         top.addStretch()
         layout.addLayout(top)
@@ -30,9 +30,9 @@ class ChartsTab(QWidget):
         layout.addWidget(self.canvas)
 
         self.setLayout(layout)
-        self.redraw()
+        self.draw()
 
-    def redraw(self):
+    def draw(self):
         self.figure.clear()
         ax = self.figure.add_subplot(111)
         idx = self.combo.currentIndex()
