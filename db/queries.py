@@ -1,4 +1,7 @@
+from mysql.connector import Error
+
 from db.connection import execute_query
+from db.connection import get_connection
 
 
 def fetch_plays():
@@ -23,8 +26,6 @@ def fetch_imported_files():
 
 def insert_imported_file(filename, rows_read, rows_added):
     conn = None
-    from db.connection import get_connection
-    from mysql.connector import Error
     try:
         conn = get_connection()
         cursor = conn.cursor()
@@ -43,10 +44,8 @@ def insert_imported_file(filename, rows_read, rows_added):
             conn.close()
 
 
-def insert_plays_bulk(rows, file_id):
+def insert_plays(rows, file_id):
     conn = None
-    from db.connection import get_connection
-    from mysql.connector import Error
     try:
         conn = get_connection()
         cursor = conn.cursor()

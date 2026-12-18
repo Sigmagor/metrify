@@ -113,15 +113,15 @@ class DashboardTab(QWidget):
 
         top_artists = df.groupby("artist_name").size().sort_values(ascending=False).head(10)
         for i, (name, count) in enumerate(top_artists.items(), 1):
-            self.list_artists.addItem(f"{i}. {name}  ({count})")
+            self.list_artists.addItem(f"{i}. {name} ({count})")
 
         top_tracks = df.groupby(["track_name", "artist_name"]).size().sort_values(ascending=False).head(10)
         for i, ((track, artist), count) in enumerate(top_tracks.items(), 1):
-            self.list_tracks.addItem(f"{i}. {track} by {artist}  ({count})")
+            self.list_tracks.addItem(f"{i}. {track} by {artist} ({count})")
 
         top_albums = df.groupby(["album_name", "artist_name"]).size().sort_values(ascending=False).head(10)
         for i, ((album, artist), count) in enumerate(top_albums.items(), 1):
-            self.list_albums.addItem(f"{i}. {album} by {artist}  ({count})")
+            self.list_albums.addItem(f"{i}. {album} by {artist} ({count})")
 
         recent = df.head(10)
         for _, row in recent.iterrows():

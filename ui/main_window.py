@@ -10,7 +10,6 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Metrify — Metrics for Spotify")
-        self.resize(1200, 800)
 
         self.df = get_plays_df()
 

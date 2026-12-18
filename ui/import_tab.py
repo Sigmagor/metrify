@@ -4,15 +4,12 @@ from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QPushButton, QLabel, QFileDialog, QMessageBox
 )
 
-from db.queries import insert_imported_file, insert_plays_bulk
+from db.queries import insert_imported_file, insert_plays
 
 
 class ImportTab(QWidget):
     def __init__(self):
         super().__init__()
-        self.init_ui()
-
-    def init_ui(self):
         layout = QVBoxLayout()
 
         self.lbl = QLabel("Импорт прослушиваний из CSV-файла")
@@ -30,9 +27,7 @@ class ImportTab(QWidget):
         self.setLayout(layout)
 
     def import_csv(self):
-        path, _ = QFileDialog.getOpenFileName(
-            self, "Открыть CSV", "", "CSV files (*.csv)"
-        )
+        path, _ = QFileDialog.getOpenFileName(self, "Открыть CSV", "", "CSV files (*.csv)")
         if not path:
             return
 
@@ -51,7 +46,7 @@ class ImportTab(QWidget):
                 QMessageBox.critical(self, "Ошибка", "Не удалось создать запись imported_files")
                 return
 
-            inserted = insert_plays_bulk(rows, file_id)
+            inserted = insert_plays(rows, file_id)
             self.status.setText(f"Импортировано прослушиваний: {inserted} (file_id={file_id})")
             QMessageBox.information(self, "Готово", f"Импортировано записей: {inserted}")
 
