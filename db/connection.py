@@ -1,13 +1,20 @@
+import os
+from pathlib import Path
+
 import mysql.connector
+from dotenv import load_dotenv
 from mysql.connector import Error
 
+env_path = Path(__file__).resolve().parent.parent / "metrify.env"
+load_dotenv(env_path)
+
 DB_CONFIG = {
-    'host': 'localhost',
-    'port': 3306,
-    'user': 'root',
-    'password': 'Sigmagor52$',
-    'database': 'metrify',
-    'charset': 'utf8mb4',
+    "host": os.getenv("DB_HOST"),
+    "port": int(os.getenv("DB_PORT")),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME"),
+    "charset": "utf8mb4",
 }
 
 
