@@ -51,9 +51,9 @@ class DashboardTab(QWidget):
         self.list_albums = self._make_list()
         self.list_recent = self._make_list()
 
-        tops_layout.addWidget(self._make_group("Топ-5 исполнителей", self.list_artists), 0, 0)
-        tops_layout.addWidget(self._make_group("Топ-5 треков", self.list_tracks), 0, 1)
-        tops_layout.addWidget(self._make_group("Топ-5 альбомов", self.list_albums), 1, 0)
+        tops_layout.addWidget(self._make_group("Топ-10 исполнителей", self.list_artists), 0, 0)
+        tops_layout.addWidget(self._make_group("Топ-10 треков", self.list_tracks), 0, 1)
+        tops_layout.addWidget(self._make_group("Топ-10 альбомов", self.list_albums), 1, 0)
         tops_layout.addWidget(self._make_group("Последние 10 треков", self.list_recent), 1, 1)
 
         layout.addLayout(tops_layout)
@@ -111,15 +111,15 @@ class DashboardTab(QWidget):
                 l.addItem("Нет данных")
             return
 
-        top_artists = df.groupby("artist_name").size().sort_values(ascending=False).head(5)
+        top_artists = df.groupby("artist_name").size().sort_values(ascending=False).head(10)
         for i, (name, count) in enumerate(top_artists.items(), 1):
             self.list_artists.addItem(f"{i}. {name}  ({count})")
 
-        top_tracks = df.groupby(["track_name", "artist_name"]).size().sort_values(ascending=False).head(5)
+        top_tracks = df.groupby(["track_name", "artist_name"]).size().sort_values(ascending=False).head(10)
         for i, ((track, artist), count) in enumerate(top_tracks.items(), 1):
             self.list_tracks.addItem(f"{i}. {track} by {artist}  ({count})")
 
-        top_albums = df.groupby(["album_name", "artist_name"]).size().sort_values(ascending=False).head(5)
+        top_albums = df.groupby(["album_name", "artist_name"]).size().sort_values(ascending=False).head(10)
         for i, ((album, artist), count) in enumerate(top_albums.items(), 1):
             self.list_albums.addItem(f"{i}. {album} by {artist}  ({count})")
 
